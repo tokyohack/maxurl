@@ -51754,15 +51754,10 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			return src.replace(/\/thumbs\/[0-9]+\//, "/thumbs/i/");
 		}
 		if (domain_nosub === "ipstatic.net") {
-			// http://ipstatic.net/img?url=http%3A%2F%2Fstatic.independent.co.uk%2Fs3fs-public%2Fthumbnails%2Fimage%2F2015%2F12%2F22%2F23%2FSesame-Credit.jpg
-			//   http://static.independent.co.uk/s3fs-public/thumbnails/image/2015/12/22/23/Sesame-Credit.jpg
-			// http://ipstatic.net/img?url=http%3A%2F%2Fi.imgur.com%2FfauqaqC.png
 			newsrc = decodeURIComponent(src.replace(/.*\/img.*?[?&]url=([^&]*).*?$/, "$1"));
 			if (newsrc !== src)
 				return newsrc;
-			// https://th1-us.ipstatic.net/thumbs/100x100/57/26/700x699_830169982986518529_830172363316953088.jpg
-			//   https://us.ipstatic.net/photos/57/26/700x699_830169982986518529_830172363316953088.jpg
-			return src.replace(/\/thumbs\/[0-9]+x[0-9]+\//, "/photos/");
+			return src.replace(/\/thumbs\/\d+x\d+\/((?:[0-9a-f]+\/)*)([\w]+?)(_?\d+)?(\.jpg)/, '/photos/$1$2$4');
 		}
 		if (domain === "image.fnnews.com") {
 			// http://image.fnnews.com/resource/paper/image/2018/02/22/f201802222005_s.jpg - 150x252

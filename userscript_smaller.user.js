@@ -33012,7 +33012,7 @@ var __generator = (this && this.__generator) || function(thisArg, body) {
 			newsrc = decodeURIComponent(src.replace(/.*\/img.*?[?&]url=([^&]*).*?$/, "$1"));
 			if (newsrc !== src)
 				return newsrc;
-			return src.replace(/\/thumbs\/[0-9]+x[0-9]+\//, "/photos/");
+			return src.replace(/\/thumbs\/\d+x\d+\/((?:[0-9a-f]+\/)*)([\w]+?)(_?\d+)?(\.jpg)/, '/photos/$1$2$4');
 		}
 		if (domain === "image.fnnews.com") {
 			return src
